@@ -1,0 +1,122 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EnergyQuota</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+    />
+    <link rel="stylesheet" href="/css/admin.css" />
+    <link rel="stylesheet" href="/css/custom_grid.css" />
+  </head>
+  <body>
+    <div class="d-flex" id="wrapper">
+      <%- include("partials/sidebar_tenant") %>
+      <!-- Page Content -->
+      <div id="page-content-wrapper">
+        <%- include("partials/header_tenant") %>
+        <!-- page contents -->
+        <div>
+          <!-- welcome section -->
+          <div class="d-flex m-3 align-items-center">
+            <div>
+              <span style="font-size: 20px">&#128075;</span>
+            </div>
+            <div style="margin-left: 10px" class="pt-2">
+              <p>
+                Welcome
+                <span class="fst-italic fw-bold"> <%= user.name %> </span>
+              </p>
+            </div>
+          </div>
+          <hr
+            style="
+              border: none;
+              background-color: black;
+              width: 95%;
+              margin: 1rem auto;
+              height: 4px;
+            "
+          />
+          <!-- end of welcome section -->
+
+          <!-- first section -->
+          <div class="container-div">
+            <div
+              class="grid-container-3 rounded shadow-lg p-2 mb-3"
+              style="background-color: #175148"
+            >
+              <h5 class="text-center text-white">Meter details</h5>
+              <div class="text-white">
+                <p>Meter owner: <span><%= owner.full_name %></span></p>
+                <p>Meter number: <span><%= owner.meter_number %></span></p>
+                <p>House number: <span><%= user.house_number %></span></p>
+                <p id="tenant-id" style="display: none;"><%= user.tenant_id %></p>
+              </div>
+            </div>
+            <div
+              class="grid-container-3 rounded shadow p-2 mb-3"
+              style="background-color: #a1d397b7"
+            >
+              <h5 class="text-center">Remaining Units</h5>
+              <div class="text-center p-2">
+                <svg
+                  fill="#175148"
+                  xmlns="http://www.w3.org/2000/svg"
+                  height="3.5em"
+                  viewBox="0 0 576 512"
+                >
+                  <!--! Font Awesome Free 6.4.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. -->
+                  <path
+                    d="M96 0C78.3 0 64 14.3 64 32v96h64V32c0-17.7-14.3-32-32-32zM288 0c-17.7 0-32 14.3-32 32v96h64V32c0-17.7-14.3-32-32-32zM32 160c-17.7 0-32 14.3-32 32s14.3 32 32 32v32c0 77.4 55 142 128 156.8V480c0 17.7 14.3 32 32 32s32-14.3 32-32V412.8c12.3-2.5 24.1-6.4 35.1-11.5c-2.1-10.8-3.1-21.9-3.1-33.3c0-80.3 53.8-148 127.3-169.2c.5-2.2 .7-4.5 .7-6.8c0-17.7-14.3-32-32-32H32zM576 368a144 144 0 1 0 -288 0 144 144 0 1 0 288 0zm-76.7-43.3c6.2 6.2 6.2 16.4 0 22.6l-72 72c-6.2 6.2-16.4 6.2-22.6 0l-40-40c-6.2-6.2-6.2-16.4 0-22.6s16.4-6.2 22.6 0L416 385.4l60.7-60.7c6.2-6.2 16.4-6.2 22.6 0z"
+                  />
+                </svg>
+              </div>
+              <div class="text-center">
+                <h1> <span id="remaining-units"> <%= remaining_units %> </span> <span style="font-size: 0.8rem">Kwh</span></h1>
+              </div>
+            </div>
+            <div
+              class="grid-container-3 rounded shadow-lg p-2 mb-3"
+              style="background-color: #175148"
+            >
+              <h5 class="text-center text-white">Used Units</h5>
+              <div class="text-center p-2">
+                <svg
+                  fill="white"
+                  xmlns="http://www.w3.org/2000/svg"
+                  height="3.5em"
+                  viewBox="0 0 576 512"
+                >
+                  <!--! Font Awesome Free 6.4.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. -->
+                  <path
+                    d="M96 0C78.3 0 64 14.3 64 32v96h64V32c0-17.7-14.3-32-32-32zM288 0c-17.7 0-32 14.3-32 32v96h64V32c0-17.7-14.3-32-32-32zM32 160c-17.7 0-32 14.3-32 32s14.3 32 32 32v32c0 77.4 55 142 128 156.8V480c0 17.7 14.3 32 32 32s32-14.3 32-32V412.8c12.3-2.5 24.1-6.4 35.1-11.5c-2.1-10.8-3.1-21.9-3.1-33.3c0-80.3 53.8-148 127.3-169.2c.5-2.2 .7-4.5 .7-6.8c0-17.7-14.3-32-32-32H32zM432 512a144 144 0 1 0 0-288 144 144 0 1 0 0 288zm47.9-225c4.3 3.7 5.4 9.9 2.6 14.9L452.4 356H488c5.2 0 9.8 3.3 11.4 8.2s-.1 10.3-4.2 13.4l-96 72c-4.5 3.4-10.8 3.2-15.1-.6s-5.4-9.9-2.6-14.9L411.6 380H376c-5.2 0-9.8-3.3-11.4-8.2s.1-10.3 4.2-13.4l96-72c4.5-3.4 10.8-3.2 15.1 .6z"
+                  />
+                </svg>
+              </div>
+              <div class="text-center text-white">
+                <h1> <span id="used-units"> <%= used_units %>  </span> <span style="font-size: 0.8rem">Kwh</span></h1>
+              </div>
+            </div>
+          </div>
+          <!-- end of first section -->
+        </div>
+      </div>
+    </div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/handle_socket.js"></script>
+    <script src="/js/index.js"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
